@@ -3,6 +3,8 @@ name: Deploy Vue to GitHub Pages
 on:
   push:
     branches: [master] # Change to 'master' if your default branch is master
+  pull_request:
+    branches: [master]
 
 permissions:
   contents: read
