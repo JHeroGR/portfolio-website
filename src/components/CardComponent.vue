@@ -8,7 +8,7 @@
         <div class="flip-card-back">
           <h1>{{ projectname }}</h1>
           <h4><u>{{ worktype }}</u></h4>
-          <a :href=href class='btn btn-light' target='_blank'>Go to Project</a>
+          <div v-if="worktype != 'art'"><a :href=href class='btn btn-light' target='_blank'>Go to Project</a></div>
       </div>
       </div>
     </div>
