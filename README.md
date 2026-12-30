@@ -14,6 +14,7 @@ Welcome to my personal developer portfolio website! This project showcases who I
 - 🎨 Interactive UI with smooth animations
 - 🔗 Links to GitHub, LinkedIn, and Resume
 - 🧰 Project cards filtered by color with short descriptions and repo links
+- 📝 Blog articles loaded from Firebase Firestore
 
 ---
 
@@ -28,17 +29,26 @@ Welcome to my personal developer portfolio website! This project showcases who I
 
 ---
 
-## 🧩 Future Enhancements
+## 📝 Blog content
 
-Here are some ideas I’m considering for future updates:
+The blog reads documents from the Firestore `blogposts` collection. Configure the
+Firebase web app values in a local `.env.local` file using `VUE_APP_FIREBASE_API_KEY`,
+`VUE_APP_FIREBASE_AUTH_DOMAIN`, `VUE_APP_FIREBASE_PROJECT_ID`,
+`VUE_APP_FIREBASE_STORAGE_BUCKET`, `VUE_APP_FIREBASE_MESSAGING_SENDER_ID`, and
+`VUE_APP_FIREBASE_APP_ID`; do not commit that file.
 
-- [x] Dark mode toggle 🌙
-- [ ] Contact form with email integration 📬
-- [x] Add animations on scroll and page navigation using Vue Transitions.
-- [x] Dynamic project listing from GitHub API
-- [x] Changed to Business Site including Stripe redirects (testing)
-- [ ] Add blog or update section for ongoing learning
-- [ ] Multi-language support (i18n)
+Each document supports `title`, `excerpt`, numeric `category` (`1` for Development,
+`2` for Design), `featured`, `publishedAt`, and `readTime`. `sections` can be a
+Firestore map with `heading` and `content` strings, as in the example below, or an
+array of sections. A `slug` field is optional; when omitted, the Firestore document
+ID is used for the article URL.
+
+```text
+sections: {
+  heading: "Why clarity matters",
+  content: "Products become harder to use when every screen tries to do too much."
+}
+```
 
 ---
 

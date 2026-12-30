@@ -36,13 +36,15 @@
         </div>
       </section>
 
+      <p v-if="loading" class="text-start">Loading articles…</p>
+      <p v-else-if="error" class="text-start text-danger">{{ error }}</p>
+      <p v-else-if="blogposts.length === 0" class="text-start">No articles have been published yet.</p>
+
       <section class="text-start architecture-card p-4 rounded-4 shadow-sm">
-        <h2 class="h4 fw-semibold">Suggested basic architecture</h2>
+        <h2 class="h4 fw-semibold">About this journal</h2>
         <ul class="mt-3 mb-0">
-          <li>Content stored in a single data module for easy maintenance.</li>
-          <li>Route-based detail pages for individual articles.</li>
-          <li>SEO metadata updated per article and page.</li>
-          <li>A theme toggle that supports light, dark, and system preferences.</li>
+          <li>Articles are loaded from the blogposts collection in Firestore.</li>
+          <li>Each article has its own route and reading view.</li>
         </ul>
       </section>
     </div>
@@ -51,9 +53,7 @@
 
 <script>
 import BlogCardComponent from '@/components/BlogCardComponent.vue'
-import { db } from '@/firebase'
-import { collection, getDocs } from 'firebase/firestore'
-
+import { getBlogPosts } from '@/data/blogPosts'
 
 export default {
   name: 'BlogView',
@@ -62,7 +62,14 @@ export default {
   },
   data() {
     return {
-      blogposts: []
+      blogposts: [],
+      loading: true,
+      error: ''
+    }
+  },
+  computed: {
+    featuredPost() {
+      return this.blogposts.find((post) => post.featured)
     }
   },
   mounted() {
@@ -70,15 +77,15 @@ export default {
   },
   methods: {
     async fetchPosts() {
+      this.loading = true
+      this.error = ''
       try {
-        const querySnapshot = await getDocs(collection(db, 'blogposts'))
-
-        this.blogposts = querySnapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        }))
+        this.blogposts = await getBlogPosts()
       } catch (error) {
         console.error('Failed to read blogposts:', error)
+        this.error = 'Unable to load articles right now. Please try again later.'
+      } finally {
+        this.loading = false
       }
     }
   }

@@ -7,7 +7,7 @@
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
     "lint": "vue-cli-service lint",
-    "deploy": "npm run build && gh-pages -d dist"
+    "deploy": "npm run build && gh-pages -d dist/index.html dist/404.html"
   },
   "dependencies": {
     "@contentful/rich-text-html-renderer": "^17.2.2",
