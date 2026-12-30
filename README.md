@@ -50,8 +50,9 @@ I’m a developer with experience in:
 - UI/UX Design (Google UX Design certified)
 - QA testing & CI/CD pipelines
 
-I’m currently exploring IT, full-stack, and QA roles.
+I’m currently exploring IT, full-stack, and QA/DevOps roles.
 
+> Learning From: https://roadmap.sh/projects/github-actions-deployment-workflow
 
 ---
 
